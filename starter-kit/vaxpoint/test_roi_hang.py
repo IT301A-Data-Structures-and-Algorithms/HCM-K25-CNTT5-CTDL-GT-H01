@@ -7,9 +7,28 @@ from hang_doi import LinkedQueue
 
 def test_roi_khach_tiem_cuoi_hang():
     # HOAN_THIEN
-    assert False, "Chưa viết test"
+    queue = LinkedQueue()
+
+    queue.enqueue("KH-101")
+    queue.enqueue("KH-102")
+    queue.enqueue("KH-103")
+
+    assert queue.roi_hang("KH-103") is True
+
+    queue.enqueue("KH-104")
+
+    assert queue.to_list() == ["KH-101", "KH-102", "KH-104"]
 
 
 def test_roi_khach_tiem_dau_hang():
     # HOAN_THIEN
-    assert False, "Chưa viết test"
+    queue = LinkedQueue()
+
+    queue.enqueue("KH-101")
+    queue.enqueue("KH-102")
+
+    assert queue.roi_hang("KH-101") is True
+
+    node = queue.dequeue()
+    assert node is not None
+    assert node.value == "KH-102"
